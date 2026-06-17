@@ -13,13 +13,34 @@ fn = (' ', 12)
 
 
 def get_word():
+
     word = list(EN1.get())
-    num = int(EN2.get())
-    n = 0
-    while n <= 15:  # -> Message box loop to find word.
-        gen = random.sample(word, num)
-        tkinter.messagebox.showinfo("the word is correct.", gen)
-        n = n + 1
+
+    if ' ' in word:  #-> Remove spaces from letters.
+        space = ' '
+        word.insert(len(word), ' ')
+        for space in word:
+            word.remove(' ')
+
+    try:  # -> Verify number entry.
+        num = int(EN2.get())
+    except ValueError:
+        tkinter.messagebox.showerror('Error', 'You did not enter a number or letters.')
+
+    try:  # -> Checking that the values are entered correctly.
+        n = 0
+        if num <= 0:
+            tkinter.messagebox.showerror('Error', 'The number is less than zero.')
+        elif len(word) < num:
+            tkinter.messagebox.showerror('Error', 'The number is greater than the number of letters.')
+        else:
+            while n <= 15:  # -> Message box loop to find word.
+                gen = random.sample(word, num)
+                tkinter.messagebox.showinfo("the word is correct.", gen)
+                n = n + 1
+    except:
+        pass
+
 # Required function.
 
 
@@ -53,7 +74,7 @@ BTN1 = tk.Button(root, font=fn, fg='black', bg='white',
                  text='generate', command=get_word)
 BTN1.place(relx=RELX*3.2+GAP, rely=RELY*7+GAP *
            2, relheight=RELHEI, relwidth=RELWE)
-# Build button.
+# Build button(generator).
 
 root.mainloop()
 # Running a scheduled page.
